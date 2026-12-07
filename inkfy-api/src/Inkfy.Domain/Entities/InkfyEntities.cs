@@ -51,41 +51,6 @@ public class MensagemChat
     public Usuario Remetente { get; set; } = null!;
 }
 
-public class Agendamento
-{
-    public Guid Id { get; set; }
-    public Guid ClienteId { get; set; }
-    public Guid TatuadorId { get; set; }
-    public Guid? FlashId { get; set; }
-    public DateTime DataHoraInicio { get; set; }
-    public DateTime DataHoraFim { get; set; }
-    public decimal ValorTotal { get; set; }
-    public decimal ValorSinal { get; set; }
-    public StatusAgendamento Status { get; set; } = StatusAgendamento.PRE_RESERVA;
-    public DateTime? ExpiraEm { get; set; }
-    public DateTime DataLimiteCancelamento { get; set; }
-    public string? Observacoes { get; set; }
-    public DateTime CriadoEm { get; set; }
-
-    public Usuario Cliente { get; set; } = null!;
-    public PerfilTatuador Tatuador { get; set; } = null!;
-    public ItemPortfolio? Flash { get; set; }
-}
-
-public class TransacaoPagamento
-{
-    public Guid Id { get; set; }
-    public Guid AgendamentoId { get; set; }
-    public string? GatewayTxId { get; set; }
-    public MetodoPagamento Metodo { get; set; } = MetodoPagamento.PIX;
-    public decimal Valor { get; set; }
-    public StatusPagamento Status { get; set; } = StatusPagamento.PENDENTE;
-    public string? QrCodePix { get; set; }
-    public DateTime? PagoEm { get; set; }
-
-    public Agendamento Agendamento { get; set; } = null!;
-}
-
 public class EventoRelampago
 {
     public Guid Id { get; set; }
@@ -98,21 +63,6 @@ public class EventoRelampago
     public DateTime CriadoEm { get; set; }
 
     public PerfilTatuador Tatuador { get; set; } = null!;
-}
-
-public class LancamentoFinanceiro
-{
-    public Guid Id { get; set; }
-    public Guid TatuadorId { get; set; }
-    public Guid? AgendamentoId { get; set; }
-    public TipoLancamentoFinanceiro Tipo { get; set; }
-    public string Categoria { get; set; } = string.Empty;
-    public string? Descricao { get; set; }
-    public decimal Valor { get; set; }
-    public DateOnly DataCompetencia { get; set; }
-
-    public PerfilTatuador Tatuador { get; set; } = null!;
-    public Agendamento? Agendamento { get; set; }
 }
 
 public class Avaliacao

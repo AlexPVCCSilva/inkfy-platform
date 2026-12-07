@@ -1,5 +1,6 @@
 using System.Text;
 using System.Text.Json.Serialization;
+using Inkfy.API.Hubs;
 using Inkfy.API.Middlewares;
 using Inkfy.Infrastructure;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -38,9 +39,25 @@ builder.Services
             IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSecret)),
             ClockSkew = TimeSpan.Zero
         };
+
+        // Permite passagem do token JWT via query string (?access_token=...) para conexões WebSocket do SignalR
+        options.Events = new JwtBearerEvents
+        {
+            OnMessageReceived = context =>
+            {
+                var accessToken = context.Request.Query["access_token"];
+                var path = context.HttpContext.Request.Path;
+                if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
+                {
+                    context.Token = accessToken;
+                }
+                return Task.CompletedTask;
+            }
+        };
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddSignalR();
 
 // CORS para o Frontend Angular (inkfy-web)
 builder.Services.AddCors(options =>
@@ -110,5 +127,6 @@ app.UseCors("InkfyFrontend");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<ChatHub>("/hubs/chat");
 
 app.Run();

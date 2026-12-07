@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Inkfy API (Sprint 1 + 2)",
+    "name": "Inkfy API (Sprint 1 + 2 + 3)",
     "description": "Coleção da API Inkfy para importação no Bruno / Postman.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -9,7 +9,10 @@
     { "key": "token", "value": "" },
     { "key": "tatuadorId", "value": "33333333-3333-3333-3333-333333333301" },
     { "key": "disponibilidadeId", "value": "" },
-    { "key": "portfolioItemId", "value": "" }
+    { "key": "portfolioItemId", "value": "" },
+    { "key": "agendamentoId", "value": "" },
+    { "key": "gatewayTxId", "value": "" },
+    { "key": "conversaId", "value": "" }
   ],
   "item": [
     {
@@ -306,6 +309,175 @@
               "raw": "{{baseUrl}}/api/portfolio/{{portfolioItemId}}",
               "host": ["{{baseUrl}}"],
               "path": ["api", "portfolio", "{{portfolioItemId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Agendamentos & Pix (RF06-RF07)",
+      "item": [
+        {
+          "name": "Criar Pré-Reserva (Trava 15min + Pix)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tatuadorId\": \"{{tatuadorId}}\",\n  \"flashId\": null,\n  \"dataHoraInicio\": \"2026-12-20T14:00:00Z\",\n  \"dataHoraFim\": \"2026-12-20T16:00:00Z\",\n  \"valorTotal\": 600.00,\n  \"metodoPagamento\": \"PIX\",\n  \"observacoes\": \"Tatuagem no antebraço esquerdo, 12cm\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/pre-reserva",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agendamentos", "pre-reserva"]
+            }
+          }
+        },
+        {
+          "name": "Webhook Pix (Confirmar Pagamento)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"gatewayTxId\": \"{{gatewayTxId}}\",\n  \"status\": \"PAGO\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/pagamentos/webhook",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "pagamentos", "webhook"]
+            }
+          }
+        },
+        {
+          "name": "Listar Meus Agendamentos",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/meus",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agendamentos", "meus"]
+            }
+          }
+        },
+        {
+          "name": "Cancelar Agendamento (Regra 48h)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/{{agendamentoId}}/cancelar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agendamentos", "{{agendamentoId}}", "cancelar"]
+            }
+          }
+        },
+        {
+          "name": "Marcar No-Show (Tatuador)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/{{agendamentoId}}/no-show",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agendamentos", "{{agendamentoId}}", "no-show"]
+            }
+          }
+        },
+        {
+          "name": "Concluir Sessão (Tatuador)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agendamentos/{{agendamentoId}}/concluir",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agendamentos", "{{agendamentoId}}", "concluir"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Chat (RF08)",
+      "item": [
+        {
+          "name": "Iniciar ou Obter Conversa",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tatuadorId\": \"{{tatuadorId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/chat/conversas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chat", "conversas"]
+            }
+          }
+        },
+        {
+          "name": "Listar Minhas Conversas",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/chat/conversas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chat", "conversas"]
+            }
+          }
+        },
+        {
+          "name": "Enviar Mensagem de Texto",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoMensagem\": \"TEXTO\",\n  \"conteudo\": \"Olá! Gostaria de fazer um orçamento para uma fineline no antebraço.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/chat/conversas/{{conversaId}}/mensagens",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chat", "conversas", "{{conversaId}}", "mensagens"]
+            }
+          }
+        },
+        {
+          "name": "Listar Mensagens da Conversa",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/chat/conversas/{{conversaId}}/mensagens",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "chat", "conversas", "{{conversaId}}", "mensagens"]
             }
           }
         }
