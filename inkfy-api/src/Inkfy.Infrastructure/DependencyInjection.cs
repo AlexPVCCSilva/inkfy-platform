@@ -23,9 +23,13 @@ public static class DependencyInjection
 
         services.AddScoped<IUsuarioRepository, UsuarioRepository>();
         services.AddScoped<IEstiloRepository, EstiloRepository>();
+        services.AddScoped<ITatuadorRepository, TatuadorRepository>();
+        services.AddScoped<IDisponibilidadeRepository, DisponibilidadeRepository>();
         services.AddScoped<IPasswordHasher, BcryptPasswordHasher>();
         services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
         services.AddScoped<IAuthService, AuthService>();
+        services.AddScoped<ITatuadorService, TatuadorService>();
+        services.AddScoped<IDisponibilidadeService, DisponibilidadeService>();
 
         return services;
     }

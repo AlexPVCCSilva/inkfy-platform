@@ -46,6 +46,7 @@ public class PerfilTatuador
         if (string.IsNullOrWhiteSpace(enderecoCompleto))
             throw new RegraDeNegocioException("O endereço completo é obrigatório.");
 
+        ValidarCoordenadas(latitude, longitude);
         ValidarRegraSinal(tipoSinal, valorSinal);
 
         if (prazoCancelamentoHoras < 0)
@@ -70,6 +71,42 @@ public class PerfilTatuador
         };
     }
 
+    public void Atualizar(
+        string nomeArtistico,
+        string enderecoCompleto,
+        decimal latitude,
+        decimal longitude,
+        string? bio,
+        string? nomeEstudio,
+        TipoSinal tipoSinal,
+        decimal valorSinal,
+        int prazoCancelamentoHoras,
+        string? chavePix)
+    {
+        if (string.IsNullOrWhiteSpace(nomeArtistico))
+            throw new RegraDeNegocioException("O nome artístico é obrigatório.");
+
+        if (string.IsNullOrWhiteSpace(enderecoCompleto))
+            throw new RegraDeNegocioException("O endereço completo é obrigatório.");
+
+        ValidarCoordenadas(latitude, longitude);
+        ValidarRegraSinal(tipoSinal, valorSinal);
+
+        if (prazoCancelamentoHoras < 0)
+            throw new RegraDeNegocioException("O prazo de cancelamento não pode ser negativo.");
+
+        NomeArtistico = nomeArtistico.Trim();
+        Bio = bio?.Trim();
+        NomeEstudio = nomeEstudio?.Trim();
+        EnderecoCompleto = enderecoCompleto.Trim();
+        Latitude = latitude;
+        Longitude = longitude;
+        TipoSinal = tipoSinal;
+        ValorSinal = valorSinal;
+        PrazoCancelamentoHoras = prazoCancelamentoHoras;
+        ChavePix = chavePix?.Trim();
+    }
+
     public decimal CalcularValorSinal(decimal valorTotalOrcamento)
     {
         if (valorTotalOrcamento <= 0)
@@ -81,6 +118,15 @@ public class PerfilTatuador
             TipoSinal.FIXO => Math.Min(ValorSinal, valorTotalOrcamento),
             _ => throw new RegraDeNegocioException("Tipo de sinal inválido.")
         };
+    }
+
+    private static void ValidarCoordenadas(decimal latitude, decimal longitude)
+    {
+        if (latitude < -90m || latitude > 90m)
+            throw new RegraDeNegocioException("Latitude inválida. Deve estar entre -90 e 90.");
+
+        if (longitude < -180m || longitude > 180m)
+            throw new RegraDeNegocioException("Longitude inválida. Deve estar entre -180 e 180.");
     }
 
     private static void ValidarRegraSinal(TipoSinal tipoSinal, decimal valorSinal)

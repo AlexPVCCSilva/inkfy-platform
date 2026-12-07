@@ -19,20 +19,6 @@ public class TatuadorEstilo
     public Estilo Estilo { get; set; } = null!;
 }
 
-public class DisponibilidadeAgenda
-{
-    public Guid Id { get; set; }
-    public Guid TatuadorId { get; set; }
-    public byte? DiaSemana { get; set; }
-    public DateOnly? DataEspecifica { get; set; }
-    public TimeOnly HoraInicio { get; set; }
-    public TimeOnly HoraFim { get; set; }
-    public bool Bloqueado { get; set; }
-    public string? Motivo { get; set; }
-
-    public PerfilTatuador Tatuador { get; set; } = null!;
-}
-
 public class ItemPortfolio
 {
     public Guid Id { get; set; }
