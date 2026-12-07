@@ -1,0 +1,213 @@
+{
+  "info": {
+    "name": "Inkfy API (Sprint 1)",
+    "description": "Coleção da API Inkfy para importação no Bruno / Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "tatuadorId", "value": "33333333-3333-3333-3333-333333333301" },
+    { "key": "disponibilidadeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health & Estilos",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "Listar Estilos Artísticos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/estilos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "estilos"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Auth (RF01)",
+      "item": [
+        {
+          "name": "Registrar Usuário (+18 + LGPD)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Alex Tatuador Teste\",\n  \"email\": \"alex.tatuador@inkfy.dev\",\n  \"senha\": \"SenhaForte123!\",\n  \"dataNascimento\": \"1998-05-15\",\n  \"tipoUsuario\": \"AMBOS\",\n  \"aceiteLgpd\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/registrar",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "registrar"]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alex.tatuador@inkfy.dev\",\n  \"senha\": \"SenhaForte123!\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Meu Usuário (JWT)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tatuadores",
+      "item": [
+        {
+          "name": "Criar / Atualizar Meu Perfil",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nomeArtistico\": \"Alex Ink\",\n  \"bio\": \"Especialista em Fineline e Blackwork em BH.\",\n  \"nomeEstudio\": \"Studio Savassi Ink\",\n  \"enderecoCompleto\": \"Av. Getúlio Vargas, 1200 - Savassi, Belo Horizonte - MG\",\n  \"latitude\": -19.937524,\n  \"longitude\": -43.934712,\n  \"tipoSinal\": \"PERCENTUAL\",\n  \"valorSinal\": 30,\n  \"prazoCancelamentoHoras\": 48,\n  \"chavePix\": \"alex.tatuador@inkfy.dev\",\n  \"estiloIds\": [\n    \"11111111-1111-1111-1111-111111111101\",\n    \"11111111-1111-1111-1111-111111111102\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/tatuadores/meu-perfil",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tatuadores", "meu-perfil"]
+            }
+          }
+        },
+        {
+          "name": "Obter Meu Perfil",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/tatuadores/meu-perfil",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tatuadores", "meu-perfil"]
+            }
+          }
+        },
+        {
+          "name": "Obter Tatuador por ID (Público)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tatuadores/{{tatuadorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tatuadores", "{{tatuadorId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Agenda (RF05)",
+      "item": [
+        {
+          "name": "Adicionar Disponibilidade Semanal",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"diaSemana\": 2,\n  \"dataEspecifica\": null,\n  \"horaInicio\": \"10:00:00\",\n  \"horaFim\": \"19:00:00\",\n  \"bloqueado\": false,\n  \"motivo\": null\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/agenda/disponibilidade",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agenda", "disponibilidade"]
+            }
+          }
+        },
+        {
+          "name": "Listar Minha Agenda",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agenda/minha",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agenda", "minha"]
+            }
+          }
+        },
+        {
+          "name": "Listar Agenda do Tatuador (Público)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/agenda/{{tatuadorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agenda", "{{tatuadorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Remover Disponibilidade",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/agenda/disponibilidade/{{disponibilidadeId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "agenda", "disponibilidade", "{{disponibilidadeId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
