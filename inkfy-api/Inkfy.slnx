@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Inkfy.Domain/Inkfy.Domain.csproj" />
+    <Project Path="src/Inkfy.Application/Inkfy.Application.csproj" />
+    <Project Path="src/Inkfy.Infrastructure/Inkfy.Infrastructure.csproj" />
+    <Project Path="src/Inkfy.API/Inkfy.API.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Inkfy.Tests/Inkfy.Tests.csproj" />
+  </Folder>
+</Solution>

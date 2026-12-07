@@ -1,0 +1,32 @@
+using Inkfy.Application.Interfaces;
+using Inkfy.Application.Services;
+using Inkfy.Infrastructure.Data;
+using Inkfy.Infrastructure.Repositories;
+using Inkfy.Infrastructure.Security;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Inkfy.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInkfyInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    {
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("ConnectionString 'DefaultConnection' não encontrada.");
+
+        var serverVersion = new MySqlServerVersion(new Version(8, 0, 46));
+
+        services.AddDbContext<InkfyDbContext>(options =>
+            options.UseMySql(connectionString, serverVersion));
+
+        services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+        services.AddScoped<IEstiloRepository, EstiloRepository>();
+        services.AddScoped<IPasswordHasher, BcryptPasswordHasher>();
+        services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
+        services.AddScoped<IAuthService, AuthService>();
+
+        return services;
+    }
+}
