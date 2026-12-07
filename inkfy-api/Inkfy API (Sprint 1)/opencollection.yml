@@ -1,0 +1,25 @@
+opencollection: 1.0.0
+
+info:
+  name: Inkfy API (Sprint 1)
+
+request:
+  variables:
+    - name: baseUrl
+      value: http://localhost:5000
+    - name: token
+      value: ""
+    - name: tatuadorId
+      value: 33333333-3333-3333-3333-333333333301
+    - name: disponibilidadeId
+      value: ""
+
+docs:
+  content: Coleção da API Inkfy para importação no Bruno / Postman.
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

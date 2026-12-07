@@ -105,6 +105,22 @@ public sealed class TatuadorService : ITatuadorService
         return MapearComNavegacao(perfil);
     }
 
+    public async Task<IReadOnlyList<TatuadorExplorarResponse>> ExplorarAsync(
+        ExplorarTatuadoresQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        if (query.Latitude < -90m || query.Latitude > 90m)
+            throw new RegraDeNegocioException("Latitude inválida. Deve estar entre -90 e 90.");
+
+        if (query.Longitude < -180m || query.Longitude > 180m)
+            throw new RegraDeNegocioException("Longitude inválida. Deve estar entre -180 e 180.");
+
+        if (query.RaioKm <= 0 || query.RaioKm > 200)
+            throw new RegraDeNegocioException("O raio de busca deve estar entre 1 e 200 km.");
+
+        return await _tatuadorRepository.ExplorarAsync(query, cancellationToken);
+    }
+
     private static PerfilTatuadorResponse MapearComNavegacao(PerfilTatuador perfil)
     {
         var estilos = perfil.TatuadorEstilos

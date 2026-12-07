@@ -50,3 +50,26 @@ public sealed record DisponibilidadeResponse(
     TimeOnly HoraFim,
     bool Bloqueado,
     string? Motivo);
+
+public sealed record ExplorarTatuadoresQuery(
+    decimal Latitude,
+    decimal Longitude,
+    double RaioKm = 25,
+    IReadOnlyList<Guid>? EstiloIds = null,
+    bool ApenasComFlash = false);
+
+public sealed record TatuadorExplorarResponse(
+    Guid Id,
+    string NomeArtistico,
+    string? Bio,
+    string? NomeEstudio,
+    string EnderecoCompleto,
+    decimal Latitude,
+    decimal Longitude,
+    double DistanciaKm,
+    TipoSinal TipoSinal,
+    decimal ValorSinal,
+    decimal NotaMedia,
+    int TotalAvaliacoes,
+    int QuantidadeFlashesDisponiveis,
+    IReadOnlyList<EstiloResponse> Estilos);

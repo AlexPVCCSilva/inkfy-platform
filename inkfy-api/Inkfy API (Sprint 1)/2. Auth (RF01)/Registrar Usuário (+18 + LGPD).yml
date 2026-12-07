@@ -1,0 +1,30 @@
+info:
+  name: Registrar Usuário (+18 + LGPD)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/auth/registrar"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "nome": "Alex Tatuador Teste",
+        "email": "alex.tatuador@inkfy.dev",
+        "senha": "SenhaForte123!",
+        "dataNascimento": "1998-05-15",
+        "tipoUsuario": "AMBOS",
+        "aceiteLgpd": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

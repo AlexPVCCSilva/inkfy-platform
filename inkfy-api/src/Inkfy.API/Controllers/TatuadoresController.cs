@@ -54,6 +54,25 @@ public sealed class TatuadoresController : ControllerBase
     }
 
     /// <summary>
+    /// RF02 / RF03: Busca geolocalizada de tatuadores por raio (km), estilos artísticos e disponibilidade de flashes.
+    /// </summary>
+    [HttpGet("explorar")]
+    [ProducesResponseType(typeof(IReadOnlyList<TatuadorExplorarResponse>), StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    public async Task<ActionResult<IReadOnlyList<TatuadorExplorarResponse>>> Explorar(
+        [FromQuery] decimal latitude,
+        [FromQuery] decimal longitude,
+        [FromQuery] double raioKm = 25,
+        [FromQuery] List<Guid>? estiloIds = null,
+        [FromQuery] bool apenasComFlash = false,
+        CancellationToken cancellationToken = default)
+    {
+        var query = new ExplorarTatuadoresQuery(latitude, longitude, raioKm, estiloIds, apenasComFlash);
+        var response = await _tatuadorService.ExplorarAsync(query, cancellationToken);
+        return Ok(response);
+    }
+
+    /// <summary>
     /// Retorna os dados públicos de um tatuador por ID.
     /// </summary>
     [HttpGet("{tatuadorId:guid}")]

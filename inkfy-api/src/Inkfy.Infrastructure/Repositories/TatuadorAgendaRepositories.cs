@@ -1,3 +1,6 @@
+using System.Data;
+using Inkfy.Application.DTOs.Auth;
+using Inkfy.Application.DTOs.Tatuadores;
 using Inkfy.Application.Interfaces;
 using Inkfy.Domain.Entities;
 using Inkfy.Infrastructure.Data;
@@ -63,6 +66,107 @@ public sealed class TatuadorRepository : ITatuadorRepository
         await _context.SaveChangesAsync(cancellationToken);
 
         await transaction.CommitAsync(cancellationToken);
+    }
+
+    public async Task<IReadOnlyList<TatuadorExplorarResponse>> ExplorarAsync(
+        ExplorarTatuadoresQuery query,
+        CancellationToken cancellationToken = default)
+    {
+        var distanciasPorId = new Dictionary<Guid, double>();
+
+        var connection = _context.Database.GetDbConnection();
+        var deveFechar = connection.State != ConnectionState.Open;
+        if (deveFechar)
+            await connection.OpenAsync(cancellationToken);
+
+        try
+        {
+            await using var command = connection.CreateCommand();
+            command.CommandText = """
+                SELECT p.id,
+                       ROUND(ST_Distance_Sphere(POINT(p.longitude, p.latitude), POINT(@lng, @lat)) / 1000, 2) AS distancia_km
+                FROM TB_PERFIS_TATUADORES p
+                INNER JOIN TB_USUARIOS u ON u.id = p.usuario_id
+                WHERE u.ativo = 1
+                  AND (ST_Distance_Sphere(POINT(p.longitude, p.latitude), POINT(@lng, @lat)) / 1000) <= @raioKm
+                ORDER BY distancia_km ASC
+                """;
+
+            var pLat = command.CreateParameter();
+            pLat.ParameterName = "@lat";
+            pLat.Value = query.Latitude;
+            command.Parameters.Add(pLat);
+
+            var pLng = command.CreateParameter();
+            pLng.ParameterName = "@lng";
+            pLng.Value = query.Longitude;
+            command.Parameters.Add(pLng);
+
+            var pRaio = command.CreateParameter();
+            pRaio.ParameterName = "@raioKm";
+            pRaio.Value = query.RaioKm;
+            command.Parameters.Add(pRaio);
+
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+            {
+                var id = Guid.Parse(reader.GetValue(0).ToString()!);
+                var distanciaKm = Convert.ToDouble(reader.GetValue(1));
+                distanciasPorId[id] = distanciaKm;
+            }
+        }
+        finally
+        {
+            if (deveFechar)
+                await connection.CloseAsync();
+        }
+
+        if (distanciasPorId.Count == 0)
+            return Array.Empty<TatuadorExplorarResponse>();
+
+        var idsNoRaio = distanciasPorId.Keys.ToList();
+        var q = _context.PerfisTatuadores
+            .AsNoTracking()
+            .Include(p => p.TatuadorEstilos)
+                .ThenInclude(te => te.Estilo)
+            .Include(p => p.Portfolio)
+            .Where(p => idsNoRaio.Contains(p.Id));
+
+        if (query.EstiloIds is { Count: > 0 })
+        {
+            var estilosFiltro = query.EstiloIds.Distinct().ToList();
+            q = q.Where(p => p.TatuadorEstilos.Any(te => estilosFiltro.Contains(te.EstiloId)));
+        }
+
+        if (query.ApenasComFlash)
+        {
+            q = q.Where(p => p.Portfolio.Any(item => item.EhFlash && item.DisponivelReserva));
+        }
+
+        var perfis = await q.ToListAsync(cancellationToken);
+
+        return perfis
+            .Select(p => new TatuadorExplorarResponse(
+                Id: p.Id,
+                NomeArtistico: p.NomeArtistico,
+                Bio: p.Bio,
+                NomeEstudio: p.NomeEstudio,
+                EnderecoCompleto: p.EnderecoCompleto,
+                Latitude: p.Latitude,
+                Longitude: p.Longitude,
+                DistanciaKm: distanciasPorId[p.Id],
+                TipoSinal: p.TipoSinal,
+                ValorSinal: p.ValorSinal,
+                NotaMedia: p.NotaMedia,
+                TotalAvaliacoes: p.TotalAvaliacoes,
+                QuantidadeFlashesDisponiveis: p.Portfolio.Count(item => item.EhFlash && item.DisponivelReserva),
+                Estilos: p.TatuadorEstilos
+                    .Where(te => te.Estilo is not null)
+                    .Select(te => new EstiloResponse(te.Estilo.Id, te.Estilo.Nome))
+                    .OrderBy(e => e.Nome)
+                    .ToList()))
+            .OrderBy(r => r.DistanciaKm)
+            .ToList();
     }
 }
 

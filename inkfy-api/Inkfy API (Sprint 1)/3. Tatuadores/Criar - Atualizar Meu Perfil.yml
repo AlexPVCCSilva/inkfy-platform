@@ -1,0 +1,40 @@
+info:
+  name: Criar / Atualizar Meu Perfil
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{baseUrl}}/api/tatuadores/meu-perfil"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "nomeArtistico": "Alex Ink",
+        "bio": "Especialista em Fineline e Blackwork em BH.",
+        "nomeEstudio": "Studio Savassi Ink",
+        "enderecoCompleto": "Av. Getúlio Vargas, 1200 - Savassi, Belo Horizonte - MG",
+        "latitude": -19.937524,
+        "longitude": -43.934712,
+        "tipoSinal": "PERCENTUAL",
+        "valorSinal": 30,
+        "prazoCancelamentoHoras": 48,
+        "chavePix": "alex.tatuador@inkfy.dev",
+        "estiloIds": [
+          "11111111-1111-1111-1111-111111111101",
+          "11111111-1111-1111-1111-111111111102"
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

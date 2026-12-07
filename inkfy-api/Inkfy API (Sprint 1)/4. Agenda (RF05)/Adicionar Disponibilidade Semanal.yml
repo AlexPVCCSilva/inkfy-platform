@@ -1,0 +1,32 @@
+info:
+  name: Adicionar Disponibilidade Semanal
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/agenda/disponibilidade"
+  headers:
+    - name: Content-Type
+      value: application/json
+    - name: Authorization
+      value: Bearer {{token}}
+  body:
+    type: json
+    data: |-
+      {
+        "diaSemana": 2,
+        "dataEspecifica": null,
+        "horaInicio": "10:00:00",
+        "horaFim": "19:00:00",
+        "bloqueado": false,
+        "motivo": null
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

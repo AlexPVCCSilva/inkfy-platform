@@ -8,6 +8,7 @@ public interface ITatuadorRepository
     Task<PerfilTatuador?> ObterPorIdAsync(Guid tatuadorId, CancellationToken cancellationToken = default);
     Task<PerfilTatuador?> ObterPorUsuarioIdAsync(Guid usuarioId, CancellationToken cancellationToken = default);
     Task SalvarPerfilComEstilosAsync(PerfilTatuador perfil, bool ehNovo, IReadOnlyCollection<Guid> estiloIds, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<TatuadorExplorarResponse>> ExplorarAsync(ExplorarTatuadoresQuery query, CancellationToken cancellationToken = default);
 }
 
 public interface IDisponibilidadeRepository
@@ -23,6 +24,7 @@ public interface ITatuadorService
     Task<PerfilTatuadorResponse> CriarOuAtualizarMeuPerfilAsync(Guid usuarioId, CriarAtualizarPerfilTatuadorRequest request, CancellationToken cancellationToken = default);
     Task<PerfilTatuadorResponse> ObterMeuPerfilAsync(Guid usuarioId, CancellationToken cancellationToken = default);
     Task<PerfilTatuadorResponse> ObterPorIdAsync(Guid tatuadorId, CancellationToken cancellationToken = default);
+    Task<IReadOnlyList<TatuadorExplorarResponse>> ExplorarAsync(ExplorarTatuadoresQuery query, CancellationToken cancellationToken = default);
 }
 
 public interface IDisponibilidadeService

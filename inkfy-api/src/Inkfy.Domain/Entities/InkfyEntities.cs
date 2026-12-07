@@ -19,24 +19,6 @@ public class TatuadorEstilo
     public Estilo Estilo { get; set; } = null!;
 }
 
-public class ItemPortfolio
-{
-    public Guid Id { get; set; }
-    public Guid TatuadorId { get; set; }
-    public Guid EstiloId { get; set; }
-    public string Titulo { get; set; } = string.Empty;
-    public string UrlImagem { get; set; } = string.Empty;
-    public bool Cicatrizada { get; set; }
-    public bool EhFlash { get; set; }
-    public decimal? PrecoFlash { get; set; }
-    public decimal? TamanhoCm { get; set; }
-    public bool DisponivelReserva { get; set; }
-    public DateTime CriadoEm { get; set; }
-
-    public PerfilTatuador Tatuador { get; set; } = null!;
-    public Estilo Estilo { get; set; } = null!;
-}
-
 public class ConversaChat
 {
     public Guid Id { get; set; }

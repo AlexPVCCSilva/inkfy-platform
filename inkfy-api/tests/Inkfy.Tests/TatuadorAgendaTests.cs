@@ -134,6 +134,8 @@ public sealed class TatuadorAgendaTests
             if (ehNovo) _items.Add(perfil);
             return Task.CompletedTask;
         }
+        public Task<IReadOnlyList<TatuadorExplorarResponse>> ExplorarAsync(ExplorarTatuadoresQuery query, CancellationToken ct = default) =>
+            Task.FromResult<IReadOnlyList<TatuadorExplorarResponse>>(Array.Empty<TatuadorExplorarResponse>());
     }
 
     private sealed class FakeDisponibilidadeRepository : IDisponibilidadeRepository

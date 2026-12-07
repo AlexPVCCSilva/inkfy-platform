@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Inkfy API (Sprint 1)",
+    "name": "Inkfy API (Sprint 1 + 2)",
     "description": "Coleção da API Inkfy para importação no Bruno / Postman.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -8,7 +8,8 @@
     { "key": "baseUrl", "value": "http://localhost:5000" },
     { "key": "token", "value": "" },
     { "key": "tatuadorId", "value": "33333333-3333-3333-3333-333333333301" },
-    { "key": "disponibilidadeId", "value": "" }
+    { "key": "disponibilidadeId", "value": "" },
+    { "key": "portfolioItemId", "value": "" }
   ],
   "item": [
     {
@@ -204,6 +205,107 @@
               "raw": "{{baseUrl}}/api/agenda/disponibilidade/{{disponibilidadeId}}",
               "host": ["{{baseUrl}}"],
               "path": ["api", "agenda", "disponibilidade", "{{disponibilidadeId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Explorar & Portfólio (RF02-RF04)",
+      "item": [
+        {
+          "name": "Explorar Tatuadores por Raio (BH - 10km)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tatuadores/explorar?latitude=-19.9320&longitude=-43.9380&raioKm=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tatuadores", "explorar"],
+              "query": [
+                { "key": "latitude", "value": "-19.9320" },
+                { "key": "longitude", "value": "-43.9380" },
+                { "key": "raioKm", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Explorar Filtrando Estilo Fineline + Com Flash",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tatuadores/explorar?latitude=-19.9320&longitude=-43.9380&raioKm=15&estiloIds=11111111-1111-1111-1111-111111111101&apenasComFlash=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "tatuadores", "explorar"],
+              "query": [
+                { "key": "latitude", "value": "-19.9320" },
+                { "key": "longitude", "value": "-43.9380" },
+                { "key": "raioKm", "value": "15" },
+                { "key": "estiloIds", "value": "11111111-1111-1111-1111-111111111101" },
+                { "key": "apenasComFlash", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publicar Flash no Portfólio",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estiloId\": \"11111111-1111-1111-1111-111111111101\",\n  \"titulo\": \"Flash Serpente Fineline\",\n  \"urlImagem\": \"https://res.cloudinary.com/demo/image/upload/sample.jpg\",\n  \"cicatrizada\": false,\n  \"ehFlash\": true,\n  \"precoFlash\": 420.00,\n  \"tamanhoCm\": 14.0,\n  \"disponivelReserva\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolio",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolio"]
+            }
+          }
+        },
+        {
+          "name": "Listar Portfólio do Tatuador",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolio/tatuador/{{tatuadorId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolio", "tatuador", "{{tatuadorId}}"]
+            }
+          }
+        },
+        {
+          "name": "Listar Apenas Flashes do Tatuador",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolio/tatuador/{{tatuadorId}}?apenasFlashes=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolio", "tatuador", "{{tatuadorId}}"],
+              "query": [
+                { "key": "apenasFlashes", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remover Item do Portfólio",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/portfolio/{{portfolioItemId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "portfolio", "{{portfolioItemId}}"]
             }
           }
         }
